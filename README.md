@@ -9,6 +9,11 @@ Two website concepts for **jredit**, a lending-infrastructure startup in Kingsto
 
 Both are static HTML, CSS and vanilla JS — no build step, no dependencies.
 
+## Live site
+
+- v1: <https://thelaycon.github.io/jredit/>
+- v2: <https://thelaycon.github.io/jredit/v2/>
+
 ## Pages
 
 **v1**
