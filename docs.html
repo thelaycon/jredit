@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Developer documentation — jredit</title>
-<meta name="description" content="Add jredit payment plans to your shop app or till: start a sale, check the customer, release payment stages and receive webhooks. API reference in Jamaican dollars.">
+<meta name="description" content="jredit API reference: checkout and vouchers, versioned risk models and scores, lender APIs and webhooks. Built for Jamaican dollars.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +67,8 @@
         <a href="#environments">Environments</a>
         <a href="#local">Local specifics</a>
         <a href="#objects">Core objects</a>
+        <h5>Risk models</h5>
+        <a href="#models">Models and scores</a>
         <h5>Merchant checkout</h5>
         <a href="#checkout">Checkout sessions</a>
         <a href="#vouchers">Vouchers</a>
@@ -93,6 +95,8 @@
       <a href="#environments">Environments</a>
       <a href="#local">Local specifics</a>
       <a href="#objects">Core objects</a>
+      <h5>Risk models</h5>
+      <a href="#models">Models and scores</a>
       <h5>Merchant checkout</h5>
       <a href="#checkout">Checkout sessions</a>
       <a href="#vouchers">Vouchers</a>
@@ -259,9 +263,60 @@ Content-Type: application/json</code></pre>
         <li><strong>Borrower</strong> — an individual or MSME, with KYC state and bureau record.</li>
         <li><strong>Application</strong> — a request for credit, including documents and declared income.</li>
         <li><strong>Decision</strong> — the outcome of a ruleset, with reasons and an audit trail.</li>
+        <li><strong>Model</strong> — a versioned scorecard or risk model with inputs, cut-offs and a monitoring record.</li>
+        <li><strong>Score</strong> — a model output with a risk band, probability of default and reason codes.</li>
         <li><strong>Loan</strong> — an approved facility with a schedule, EAIR and disbursement state.</li>
         <li><strong>Repayment</strong> — a scheduled or received instalment, linked to a loan.</li>
       </ul>
+
+      <h2 id="models">Risk models and scores</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/scores</code><span>Score one application or customer</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/models</code><span>List the models available to your account</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/models/{id}/performance</code><span>Retrieve monitoring and backtest metrics</span></div>
+      <p>Models are versioned objects. Every score records the model ID, the version, the inputs used and the reason codes, so any decision can be reproduced months later.</p>
+      <table class="params">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>model</td><td>string</td><td>Model key, for example <code>jredit_score_v3</code></td></tr>
+          <tr><td>segment</td><td>string</td><td>Optional; <code>merchant</code>, <code>salary</code> or <code>msme</code></td></tr>
+          <tr><td>features</td><td>object</td><td>Consented inputs; missing values follow the model's documented policy</td></tr>
+          <tr><td>application_id</td><td>string</td><td>Links the score back to the application or checkout session</td></tr>
+        </tbody>
+      </table>
+
+      <div class="codewrap">
+        <div class="code-head"><span>200 OK</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "score": 712,
+  "scale": "300-850",
+  "risk_band": "low",
+  "pd_12m": 0.041,
+  "decision": "approve",
+  "reasons": [
+    { "code": "BANK_STABILITY_HIGH", "impact": "positive" },
+    { "code": "NO_ACTIVE_DEFAULTS", "impact": "positive" }
+  ],
+  "model": { "id": "mdl_9x2K", "version": "3.2.0" }
+}</code></pre>
+      </div>
+
+      <h3>Model monitoring</h3>
+      <p>Performance is measured monthly on the live population and on a 24-month backtest. A drift breach raises a review and can be wired to a webhook.</p>
+      <table class="params">
+        <thead><tr><th>Metric</th><th>What it tells you</th><th>Refresh</th></tr></thead>
+        <tbody>
+          <tr><td>auc</td><td>How well the model separates good from bad outcomes</td><td>Monthly</td></tr>
+          <tr><td>ks</td><td>Maximum separation between repaid and defaulted accounts</td><td>Monthly</td></tr>
+          <tr><td>psi</td><td>Population stability; how far the live mix has moved from development</td><td>Monthly</td></tr>
+          <tr><td>calibration</td><td>Predicted default rate compared with the realised rate</td><td>Monthly</td></tr>
+          <tr><td>reason_mix</td><td>Which reason codes drive decisions, for fairness and drift checks</td><td>Weekly</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Champion and challenger</strong>
+        <p>Run a challenger model beside the live one and compare outcomes before promotion. The model inventory keeps the validation report, cut-offs and change history for each version.</p>
+      </div>
 
       <h2 id="checkout">Checkout sessions</h2>
       <div class="endpoint"><span class="method post">POST</span><code>/v1/checkout_sessions</code><span>Open a sale and get a decision</span></div>
@@ -422,6 +477,8 @@ Content-Type: application/json</code></pre>
       <table class="params">
         <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
         <tbody>
+          <tr><td>score.computed</td><td>A model returns a score, risk band and reason codes</td></tr>
+          <tr><td>model.drift_alert</td><td>A monitored model crosses its stability threshold</td></tr>
           <tr><td>checkout.decided</td><td>A counter session returns approve, review or decline</td></tr>
           <tr><td>checkout.signed</td><td>The customer signs and the deposit is recorded</td></tr>
           <tr><td>voucher.released</td><td>A delivery stage is paid to the merchant</td></tr>
@@ -468,6 +525,7 @@ Content-Type: application/json</code></pre>
 
       <h2 id="changelog">Changelog</h2>
       <ul>
+        <li><strong>2026-12-16</strong> — Risk models API: scoring, model inventory, monthly performance metrics and drift webhooks.</li>
         <li><strong>2026-12-16</strong> — Merchant checkout is generally available: checkout sessions, staged vouchers and 48-hour settlements.</li>
         <li><strong>2026-12-01</strong> — Added <code>voucher</code> disbursement for merchant credit and the <code>loan.in_arrears</code> event.</li>
         <li><strong>2026-10-15</strong> — Decision payloads now include <code>eair</code> and ruleset version.</li>
@@ -490,7 +548,7 @@ Content-Type: application/json</code></pre>
           <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
           <span>jredit</span>
         </a>
-        <p>Payment over time for shops in Jamaica. We check the customer, pay the shop, and collect the monthly payments.</p>
+        <p>Payment over time for shops in Jamaica. Model-scored decisions, 48-hour settlement and collections, on one platform.</p>
         <div class="badges">
           <span class="badge">Built in Kingston</span>
           <span class="badge">Jamaican dollars</span>

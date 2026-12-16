@@ -61,12 +61,12 @@
       <div class="hero-copy reveal">
         <span class="eyebrow"><i></i> Lending infrastructure for Jamaica</span>
         <h1 class="h-hero">Everything you need to lend. <em>One platform, end to end.</em></h1>
-        <p class="lead">Take applications, decide in seconds, pay out and collect repayments — with JMD, CRIF bureau data and Bank of Jamaica reporting built in.</p>
+        <p class="lead">Take applications, score them with versioned risk models, pay out and collect repayments — with JMD, CRIF bureau data and Bank of Jamaica reporting built in.</p>
         <div class="btns">
           <a class="btn" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
           <a class="btn btn-ghost" href="originate.html">Explore the platform</a>
         </div>
-        <p class="hero-note">Built in Kingston. Runs on your brand, your rules and your funding.</p>
+        <p class="hero-note">Built in Kingston. Model-scored decisions, on your brand, your rules and your funding.</p>
       </div>
 
       <div class="hero-visual reveal">
@@ -191,10 +191,10 @@
     <div class="wrap feature">
       <div class="f-copy reveal">
         <span class="tag">Decide</span>
-        <h2 class="h-sec">Underwriting that sees more than the bureau</h2>
-        <p>More than half of Jamaican adults have a thin credit file. Decide combines CRIF records with bank statements, wallet activity, remittances and repayment history, so a good borrower is not declined for being invisible.</p>
+        <h2 class="h-sec">Underwriting that computes more than the bureau</h2>
+        <p>More than half of Jamaican adults have a thin credit file. Decide scores CRIF records, bank statements, wallet activity, remittances and repayment history together, so a good borrower is not declined for being invisible — and every score is reproducible from the model version that produced it.</p>
         <ul class="f-list">
-          <li>Rules and scorecards you control, versioned and auditable</li>
+          <li>Scorecards you control, versioned, backtested and auditable</li>
           <li>Reasons returned with every decision, safe to share with the customer</li>
           <li>Same result from the dashboard and the API</li>
         </ul>
@@ -224,6 +224,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No missed payments in 24 months</li>
           </ul>
         </div>
+        <div class="float float-a"><span class="pill">Model</span><strong>jredit_score v3.2</strong><span>PD 4.1% · logged with the file</span></div>
       </div>
     </div>
   </section>
@@ -259,6 +260,43 @@
             <div class="total"><dt>Merchant receives</dt><dd>J$270,200</dd></div>
           </dl>
           <div class="ledger-foot"><span>Paid to the merchant's bank</span><strong>within 48 hours</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MODEL -->
+  <section class="band">
+    <div class="wrap feature">
+      <div class="f-copy reveal">
+        <span class="kicker">Model-oriented by design</span>
+        <h2 class="h-sec">Risk is computed, <em>not guessed</em></h2>
+        <p>jredit is a modelling company before it is a software company. Every application is scored by a model built on Jamaican repayment data, and every score carries its inputs, its reasons and the exact model version that produced it.</p>
+        <ul class="f-list">
+          <li>Your policy sets the boundaries: deposit, tenor, limit and affordability</li>
+          <li>Our models rank the risk and set the price within those boundaries</li>
+          <li>Performance, drift and calibration are reviewed every month, version by version</li>
+        </ul>
+        <a class="link" href="decide.html#models">See the model layer
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="visual reveal">
+        <div class="ledger">
+          <div class="ledger-head">
+            <div><span>Example model card</span><strong>jredit_score · merchant</strong></div>
+            <span class="pill ok">Champion</span>
+          </div>
+          <dl class="ledger-lines">
+            <div><dt>Version</dt><dd>3.2.0</dd></div>
+            <div><dt>Training population</dt><dd>Jamaican repayment data</dd></div>
+            <div><dt>Discrimination · AUC</dt><dd>0.74</dd></div>
+            <div><dt>Stability · PSI</dt><dd>0.06 · stable</dd></div>
+            <div><dt>Calibration</dt><dd>1.02</dd></div>
+            <div class="total"><dt>Last reviewed</dt><dd>Monthly</dd></div>
+          </dl>
+          <div class="ledger-foot"><span>Challenger in shadow</span><strong>v3.3</strong></div>
         </div>
       </div>
     </div>
@@ -347,7 +385,11 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span>Can I use my own credit rules?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="faq-a"><div><p>Yes. You set eligibility, scoring weights, deposit rules and limits. Every ruleset is versioned, so you can explain exactly which rules produced a decision months later.</p></div></div>
+          <div class="faq-a"><div><p>Yes. You set eligibility, deposit rules, limits and the cut-offs the model must work within. Every ruleset and every model version is kept, so you can explain exactly what produced a decision months later.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Whose model scores the applicant?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Ours, by default. jredit builds and monitors the scorecards on Jamaican repayment data, and you can run your own weights or bring a model to validate. Either way, the score, the inputs, the reason codes and the version are recorded on the file and available through the API.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span>How is pricing structured?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -376,7 +418,7 @@
             <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
             <span>jredit</span>
           </a>
-          <p>Lending infrastructure for Jamaica. Originate, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
+          <p>Lending infrastructure for Jamaica. Originate, score, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
           <div class="badges">
             <span class="badge">Built in Kingston</span>
             <span class="badge">JMD native</span>

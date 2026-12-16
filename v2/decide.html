@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Decide — credit decisions in seconds | jredit</title>
-<meta name="description" content="Combine CRIF bureau data, bank statements and your own rules to approve, review or decline in seconds — with reasons your team can explain.">
+<meta name="description" content="Decide is jredit's scoring engine: versioned risk models built on Jamaican repayment data, with bureau, bank and wallet inputs, reasons on every decision and monthly model monitoring.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,13 +57,13 @@
     <div class="wrap hero">
       <div class="hero-copy reveal">
         <span class="eyebrow"><i></i> Decide</span>
-        <h1 class="h-hero">Credit decisions in seconds, <em>with reasons you can explain.</em></h1>
-        <p class="lead">Pull CRIF and bank data, apply your own rules and return approve, review or decline before the customer leaves the counter.</p>
+        <h1 class="h-hero">Risk, computed. <em>Not guessed.</em></h1>
+        <p class="lead">Decide scores every applicant with versioned models built on Jamaican repayment data — CRIF records, bank statements, wallet activity and remittances — and returns approve, review or decline before the customer leaves the counter.</p>
         <div class="btns">
           <a class="btn" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
-        <p class="hero-note">Every decision is logged with the ruleset that produced it.</p>
+        <p class="hero-note">Every decision is logged with the model version, inputs and reasons that produced it.</p>
       </div>
 
       <div class="hero-visual reveal">
@@ -98,8 +98,8 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="kicker">Why Decide</span>
-        <h2 class="h-sec">Lend with confidence</h2>
-        <p class="lead-18">Better data means fewer bad loans and faster approvals — without turning credit into a black box.</p>
+        <h2 class="h-sec">Underwrite the people the bureau cannot see</h2>
+        <p class="lead-18">Better inputs, a disciplined model and a monitored outcome: fewer bad loans, faster approvals, no black box.</p>
       </div>
       <div class="why-grid">
         <article class="why-card reveal">
@@ -110,7 +110,7 @@
         <article class="why-card reveal">
           <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M16 7h4v4"/></svg></span>
           <h3>Lower default rates</h3>
-          <p>Income, spending and credit history are checked against your rules before money moves, not after the first missed payment.</p>
+          <p>The model weighs income stability, spending behaviour and credit history against your policy before money moves, not after the first missed payment.</p>
         </article>
         <article class="why-card reveal">
           <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
@@ -157,6 +157,66 @@
     </div>
   </section>
 
+
+  <section class="band" id="models">
+    <div class="wrap feature flip">
+      <div class="f-copy reveal">
+        <span class="tag">Model layer</span>
+        <h2 class="h-sec">Every score is a versioned object</h2>
+        <p>A score is only useful if you can take it apart later. Each one records the model, the version, the inputs and the reason codes, so an auditor, a credit committee or a customer can see exactly how a decision was reached.</p>
+        <ul class="f-list">
+          <li>Model inventory with validation reports and change history</li>
+          <li>Champion and challenger runs before any promotion</li>
+          <li>Monthly AUC, KS, PSI and calibration on the live book</li>
+        </ul>
+        <a class="link" href="../docs.html#models">Read the models API
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="visual reveal">
+        <div class="ledger">
+          <div class="ledger-head">
+            <div><span>Score record</span><strong>mdl_9x2K · v3.2.0</strong></div>
+            <span class="pill ok">Logged</span>
+          </div>
+          <dl class="ledger-lines">
+            <div><dt>Score</dt><dd>712 / 850</dd></div>
+            <div><dt>Risk band</dt><dd>Low</dd></div>
+            <div><dt>PD · 12 months</dt><dd>4.1%</dd></div>
+            <div><dt>Top reason</dt><dd>Bank stability high</dd></div>
+            <div><dt>Inputs used</dt><dd>CRIF, bank, wallet</dd></div>
+            <div class="total"><dt>Reproducible</dt><dd>Yes</dd></div>
+          </dl>
+          <div class="ledger-foot"><span>Recorded</span><strong>With the application</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Model monitoring</span>
+        <h2 class="h-sec">Watch the model, not just the arrears</h2>
+        <p class="lead-18">A model that was right last year can be wrong this year. These are the measures reviewed every month for each live model.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="spec">
+          <thead><tr><th>Metric</th><th>What it tells you</th><th>Refresh</th></tr></thead>
+          <tbody>
+            <tr><td>AUC</td><td>How well the model separates good outcomes from bad</td><td>Monthly</td></tr>
+            <tr><td>KS</td><td>Maximum separation between repaid and defaulted accounts</td><td>Monthly</td></tr>
+            <tr><td>PSI</td><td>Population stability — how far the live mix has moved</td><td>Monthly</td></tr>
+            <tr><td>Calibration</td><td>Predicted default rate against the realised rate</td><td>Monthly</td></tr>
+            <tr><td>Reason mix</td><td>Which reasons drive decisions, for fairness and drift checks</td><td>Weekly</td></tr>
+            <tr><td>Override rate</td><td>How often officers depart from the model, and whether they were right</td><td>Monthly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead-18" style="margin-top:1.2rem;font-size:.9rem">Indicative measurement set. Your institution keeps its own cut-offs, bands and approval authority; jredit supplies the scoring, the monitoring and the audit trail.</p>
+    </div>
+  </section>
+
   <section class="band" id="how">
     <div class="wrap">
       <div class="section-head reveal">
@@ -167,7 +227,7 @@
       <div class="steps4">
         <article class="step-card reveal"><span class="step-n">1</span><h3>Connect your data</h3><p>Choose which bureau, bank statement and open banking sources to use, with consent captured per applicant.</p></article>
         <article class="step-card reveal"><span class="step-n">2</span><h3>Set your credit rules</h3><p>Define minimum income, maximum debt-to-income and the defaults that disqualify an application.</p></article>
-        <article class="step-card reveal"><span class="step-n">3</span><h3>Choose a scorecard</h3><p>Use a ready-made scorecard or build your own, then set the score bands for approve, review and decline.</p></article>
+        <article class="step-card reveal"><span class="step-n">3</span><h3>Choose a scorecard</h3><p>Use a ready-made scorecard or build your own, set the score bands for approve, review and decline, and keep every version on file.</p></article>
         <article class="step-card reveal"><span class="step-n">4</span><h3>Start scoring</h3><p>Send applications through the dashboard or API and get a decision, score and reasons back in seconds.</p></article>
       </div>
     </div>
@@ -246,6 +306,10 @@
           <div class="faq-a"><div><p>You buy credits and spend them on each analysis or check. The <a href="pricing.html">pricing page</a> lists the credits for each one.</p></div></div>
         </div>
         <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can we see and change how the model scores?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. You see the inputs, the reason codes and the validation report for every model in your inventory. Cut-offs, bands and overrides stay under your control, and you can run a challenger before promoting anything.</p></div></div>
+        </div>
+        <div class="faq-item">
           <button class="faq-q" aria-expanded="false"><span>Is applicant data kept secure?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="faq-a"><div><p>Data is encrypted in transit and at rest, TRNs are hashed at rest, and access is logged. The platform is built around the Data Protection Act 2020, including consent records and retention rules.</p></div></div>
         </div>
@@ -264,7 +328,7 @@
             <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
             <span>jredit</span>
           </a>
-          <p>Lending infrastructure for Jamaica. Originate, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
+          <p>Lending infrastructure for Jamaica. Originate, score, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
           <div class="badges">
             <span class="badge">Built in Kingston</span>
             <span class="badge">JMD native</span>

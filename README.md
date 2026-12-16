@@ -9,6 +9,8 @@ Two website concepts for **jredit**, a lending-infrastructure startup in Kingsto
 
 Both are static HTML, CSS and vanilla JS — no build step, no dependencies.
 
+The thesis in both is **model-oriented**: credit risk is computed by versioned scorecards on Jamaican repayment data (bureau, bank, wallet, remittance and merchant history), and every decision carries its score, reasons, inputs and model version. jredit supplies the models and the infrastructure; it is never the lender of record.
+
 ## Live site
 
 - v1: <https://thelaycon.github.io/jredit/>
