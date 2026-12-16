@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Originate — applications to disbursement | jredit</title>
+<meta name="description" content="A branded loan application, KYC, offer signing and disbursement to a bank account or wallet. Configure products without code and launch in two to four weeks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="jredit home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>jredit</span>
+      <span class="logo-tag">v2</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-right" id="nav-panel">
+      <ul class="nav-links">
+        <li class="dd">
+          <button aria-expanded="false">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="originate.html" aria-current="page"><strong>Originate</strong><span>Applications, KYC and disbursement</span></a>
+            <a href="decide.html"><strong>Decide</strong><span>Bureau data, rules and scorecards</span></a>
+            <a href="instalments.html"><strong>Instalments</strong><span>Pay-later at the counter</span></a>
+            <a href="pricing.html"><strong>Pricing</strong><span>Plans and credit packs</span></a>
+          </div>
+        </li>
+        <li><a href="story.html">Our story</a></li>
+        <li class="dd">
+          <button aria-expanded="false">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="../docs.html"><strong>Documentation</strong><span>APIs, SDKs and integration guides</span></a>
+            <a href="../docs.html#checkout"><strong>Checkout API</strong><span>Sessions, vouchers and settlements</span></a>
+            <a href="../merchants.html"><strong>Merchant guide</strong><span>How the counter flow works</span></a>
+          </div>
+        </li>
+        <li><a href="index.html#faq">FAQs</a></li>
+      </ul>
+      <a class="btn btn-sm" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> Originate</span>
+        <h1 class="h-hero">From application to disbursement, <em>without the build.</em></h1>
+        <p class="lead">Give borrowers a branded application, verify identity and income, sign the offer and pay out to a bank account or wallet — from one back office.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Most lenders launch in two to four weeks.</p>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-bg" aria-hidden="true"></div>
+        <div class="phone-wrap">
+          <div class="phone" role="img" aria-label="Sample loan application at the identity and bank details stage">
+            <div class="notch"></div>
+            <div class="app-title">Your loan application</div>
+            <div class="app-sub">Step 3 of 4 · Review</div>
+            <div class="steps-mini">
+              <span class="done"><i>✓</i> Identity verified</span>
+              <span class="done"><i>✓</i> TRN matched</span>
+              <span class="done"><i>✓</i> Bank account linked</span>
+              <span><i>4</i> Review your offer</span>
+            </div>
+            <div class="field"><span>Amount</span><b>J$280,000</b></div>
+            <div class="field"><span>Tenor</span><b>9 months</b></div>
+            <div class="field"><span>Monthly</span><b>J$34,000</b></div>
+            <div class="field"><span>EAIR</span><b>24.0%</b></div>
+            <span class="p-cta">Sign and accept</span>
+          </div>
+          <div class="float" style="top:1.5rem;right:1rem"><span class="pill ok">Disbursed</span><strong>J$280,000</strong><span>Access Bank ••4521</span></div>
+          <div class="float" style="bottom:1.5rem;left:1rem"><span class="pill">KYC</span><strong>4 checks passed</strong><span>Consent recorded</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Why Originate</span>
+        <h2 class="h-sec">Run lending on your own terms</h2>
+        <p class="lead-18">Set up the products you want to offer and change them whenever you need to, without a release cycle.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M12 21V3M20 21v-11"/></svg></span>
+          <h3>Configure every product</h3>
+          <p>Set amounts, tenors, rates, fees and eligibility for each loan product in the dashboard. No code, no waiting on a vendor.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+          <h3>Own the borrower experience</h3>
+          <p>Your logo, colours and domain on the application and offer. Borrowers only ever see your brand, not ours.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+          <h3>Stay audit-ready</h3>
+          <p>Every application, decision and payment is logged with a timestamp, so reports for regulators and finance take minutes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap feature">
+      <div class="f-copy reveal">
+        <span class="tag">The back office</span>
+        <h2 class="h-sec">One file, from enquiry to payout</h2>
+        <p>Staff see the same application the borrower sees, with every document, check and decision attached. Nothing lives in a spreadsheet or a WhatsApp thread.</p>
+        <ul class="f-list">
+          <li>Applications queue with approve, review and decline states</li>
+          <li>Offer letters generated and signed on the customer's phone</li>
+          <li>Disbursements matched to the loan they belong to</li>
+        </ul>
+        <a class="link" href="../docs.html#borrowers">See the API
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="visual reveal">
+        <div class="ledger">
+          <div class="ledger-head">
+            <div><span>New loan product</span><strong>Salary advance</strong></div>
+            <span class="pill ok">Published</span>
+          </div>
+          <dl class="ledger-lines">
+            <div><dt>Amount range</dt><dd>J$20,000 – 500,000</dd></div>
+            <div><dt>Tenor</dt><dd>1 – 6 months</dd></div>
+            <div><dt>EAIR</dt><dd>from 18.5%</dd></div>
+            <div><dt>Arrangement fee</dt><dd>1.5%</dd></div>
+            <div><dt>Deposit</dt><dd>None</dd></div>
+            <div class="total"><dt>Eligibility</dt><dd>Employed 6+ months</dd></div>
+          </dl>
+          <div class="ledger-foot"><span>Branding and domain</span><strong>loans.yourbank.com</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">How it works</span>
+        <h2 class="h-sec">Go live in four steps</h2>
+        <p class="lead-18">Our team works with you through each step, from setup to your first disbursement.</p>
+      </div>
+      <div class="steps4">
+        <article class="step-card reveal"><span class="step-n">1</span><h3>Set up your products</h3><p>Choose amounts, tenors, rates, fees and the checks each product requires.</p></article>
+        <article class="step-card reveal"><span class="step-n">2</span><h3>Brand the application</h3><p>Add your logo, colours and domain, and choose which fields each application collects.</p></article>
+        <article class="step-card reveal"><span class="step-n">3</span><h3>Connect your accounts</h3><p>Link your disbursement bank account, payment processor and CRIF bureau credentials.</p></article>
+        <article class="step-card reveal"><span class="step-n">4</span><h3>Start lending</h3><p>Open applications to your customers and track every loan from the dashboard.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Originate in numbers</span>
+        <h2 class="h-sec">Built for the size of the opportunity</h2>
+      </div>
+      <div class="stats-band reveal" style="border-top:0;padding-top:0">
+        <div class="stat"><strong>2–4 wks</strong><span>Typical time from kick-off to the first live application.</span></div>
+        <div class="stat"><strong>97%</strong><span>Smartphone penetration, so a phone application reaches most borrowers.</span></div>
+        <div class="stat"><strong>22.8%</strong><span>Of adults are unbanked, which is why wallet payout matters.</span></div>
+        <div class="stat"><strong>J$46bn</strong><span>Already owed on the local microcredit book.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="h-sec">Take applications this month</h2>
+          <p>See Originate with your own loan products in a live demo, or talk through the launch plan with our team.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="mailto:hello@jredit.co?subject=jredit%20originate%20demo">Request a demo</a>
+          <a class="btn btn-outline-light" href="pricing.html">View pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Questions about Originate</span>
+        <h2 class="h-sec">The practical details</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>How long does it take to launch?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Most lenders go live in two to four weeks. The timeline depends on how many loan products you set up and which integrations you need.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can I use my own brand and domain?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. The application uses your logo, colours and web address, so borrowers only ever see your brand.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Which banks and payment providers do you support?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Originate connects to the major Jamaican banks and payment processors for disbursement and collection. The team will confirm the right options for your setup on a call.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can it work with my existing systems?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. Connect your core banking system, CRM or data warehouse through the API and webhooks. You can also run Originate on its own.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-top">
+        <div class="foot-about">
+          <a class="logo" href="index.html" aria-label="jredit home">
+            <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+            <span>jredit</span>
+          </a>
+          <p>Lending infrastructure for Jamaica. Originate, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
+          <div class="badges">
+            <span class="badge">Built in Kingston</span>
+            <span class="badge">JMD native</span>
+            <span class="badge">DPA 2020</span>
+            <span class="badge">BoJ reporting</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="col"><h4>Products</h4><ul><li><a href="originate.html">Originate</a></li><li><a href="decide.html">Decide</a></li><li><a href="instalments.html">Instalments</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div class="col"><h4>Company</h4><ul><li><a href="story.html">Our story</a></li><li><a href="../merchants.html">For merchants</a></li><li><a href="mailto:hello@jredit.co">Contact</a></li></ul></div>
+          <div class="col"><h4>Developers</h4><ul><li><a href="../docs.html">Documentation</a></li><li><a href="../docs.html#checkout">Checkout API</a></li><li><a href="../docs.html#webhooks">Webhooks</a></li></ul></div>
+        </div>
+      </div>
+      <div class="credits">
+        <span>© <span data-year>2026</span> jredit. All rights reserved.</span>
+        <span class="social"><a href="../index.html">Version 1</a><a href="mailto:hello@jredit.co">hello@jredit.co</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

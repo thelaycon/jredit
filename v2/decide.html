@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decide — credit decisions in seconds | jredit</title>
+<meta name="description" content="Combine CRIF bureau data, bank statements and your own rules to approve, review or decline in seconds — with reasons your team can explain.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="jredit home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>jredit</span>
+      <span class="logo-tag">v2</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-right" id="nav-panel">
+      <ul class="nav-links">
+        <li class="dd">
+          <button aria-expanded="false">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="originate.html"><strong>Originate</strong><span>Applications, KYC and disbursement</span></a>
+            <a href="decide.html" aria-current="page"><strong>Decide</strong><span>Bureau data, rules and scorecards</span></a>
+            <a href="instalments.html"><strong>Instalments</strong><span>Pay-later at the counter</span></a>
+            <a href="pricing.html"><strong>Pricing</strong><span>Plans and credit packs</span></a>
+          </div>
+        </li>
+        <li><a href="story.html">Our story</a></li>
+        <li class="dd">
+          <button aria-expanded="false">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="../docs.html"><strong>Documentation</strong><span>APIs, SDKs and integration guides</span></a>
+            <a href="../docs.html#decisions"><strong>Decisions API</strong><span>Rulesets, scorecards and reasons</span></a>
+            <a href="../merchants.html"><strong>Merchant guide</strong><span>How the counter flow works</span></a>
+          </div>
+        </li>
+        <li><a href="index.html#faq">FAQs</a></li>
+      </ul>
+      <a class="btn btn-sm" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> Decide</span>
+        <h1 class="h-hero">Credit decisions in seconds, <em>with reasons you can explain.</em></h1>
+        <p class="lead">Pull CRIF and bank data, apply your own rules and return approve, review or decline before the customer leaves the counter.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Every decision is logged with the ruleset that produced it.</p>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-bg" aria-hidden="true"></div>
+        <div class="score">
+          <div class="score-top">
+            <span class="avatar">AC</span>
+            <div>
+              <strong>Andre Clarke</strong>
+              <span>Small business loan · Kingston</span>
+            </div>
+            <span class="pill ok" style="margin-left:auto">Approved</span>
+          </div>
+          <div class="score-ring"><div><b>688</b><small>Low risk</small></div></div>
+          <div class="dash-rows" style="margin-top:.4rem">
+            <div class="dash-row"><span>Declared income</span><strong>J$186,000 / mo</strong></div>
+            <div class="dash-row"><span>Debt-to-income</span><strong>34%</strong></div>
+            <div class="dash-row"><span>CRIF record</span><strong>Clean · 26 mo</strong></div>
+            <div class="dash-row"><span>Decision time</span><strong>1.8s</strong></div>
+          </div>
+          <ul class="reasons">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Stable deposits across six months</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No active defaults</li>
+          </ul>
+        </div>
+        <div class="float float-a"><span class="pill">Ruleset</span><strong>Salary v7</strong><span>Published 12 Dec</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Why Decide</span>
+        <h2 class="h-sec">Lend with confidence</h2>
+        <p class="lead-18">Better data means fewer bad loans and faster approvals — without turning credit into a black box.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Decisions in seconds</h3>
+          <p>Applicants get an answer while they wait, so good borrowers do not walk to another lender while a file sits in a queue.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M16 7h4v4"/></svg></span>
+          <h3>Lower default rates</h3>
+          <p>Income, spending and credit history are checked against your rules before money moves, not after the first missed payment.</p>
+        </article>
+        <article class="why-card reveal">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+          <h3>Easy to explain</h3>
+          <p>Every result comes with plain reasons an officer can share, and a full record for the file if the customer asks later.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap feature flip">
+      <div class="f-copy reveal">
+        <span class="tag">Your rules</span>
+        <h2 class="h-sec">Your rules, not a black box</h2>
+        <p>Set minimum income, debt-to-income, active defaults and score thresholds. Decide applies them the same way to every applicant, and keeps the version that was live at the time.</p>
+        <ul class="f-list">
+          <li>Different rulesets for salary earners, MSMEs and merchants</li>
+          <li>Manual review queue when a file does not fit the rules</li>
+          <li>Reasons returned in plain language, safe for the customer</li>
+        </ul>
+        <a class="link" href="../docs.html#decisions">Read the decisions API
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="visual reveal">
+        <div class="ledger">
+          <div class="ledger-head">
+            <div><span>Ruleset</span><strong>Salary earners · v7</strong></div>
+            <span class="pill ok">Active</span>
+          </div>
+          <dl class="ledger-lines">
+            <div><dt>Minimum income</dt><dd>J$80,000 / mo</dd></div>
+            <div><dt>Debt-to-income</dt><dd>below 40%</dd></div>
+            <div><dt>Active defaults</dt><dd>none</dd></div>
+            <div><dt>CRIF score</dt><dd>600 or above</dd></div>
+            <div><dt>Approve above</dt><dd>650</dd></div>
+            <div><dt>Review</dt><dd>550 – 649</dd></div>
+            <div class="total"><dt>Decline below</dt><dd>550</dd></div>
+          </dl>
+          <div class="ledger-foot"><span>Changes apply to new applications only</span><strong>Versioned</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">How it works</span>
+        <h2 class="h-sec">Set up Decide in four steps</h2>
+        <p class="lead-18">Connect your data sources, set your rules and start scoring applicants. Our team helps at each step.</p>
+      </div>
+      <div class="steps4">
+        <article class="step-card reveal"><span class="step-n">1</span><h3>Connect your data</h3><p>Choose which bureau, bank statement and open banking sources to use, with consent captured per applicant.</p></article>
+        <article class="step-card reveal"><span class="step-n">2</span><h3>Set your credit rules</h3><p>Define minimum income, maximum debt-to-income and the defaults that disqualify an application.</p></article>
+        <article class="step-card reveal"><span class="step-n">3</span><h3>Choose a scorecard</h3><p>Use a ready-made scorecard or build your own, then set the score bands for approve, review and decline.</p></article>
+        <article class="step-card reveal"><span class="step-n">4</span><h3>Start scoring</h3><p>Send applications through the dashboard or API and get a decision, score and reasons back in seconds.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Data sources</span>
+        <h2 class="h-sec">What goes into a decision</h2>
+        <p class="lead-18">Use what you need. Every source is opt-in, disclosed to the customer and recorded in the file.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="spec">
+          <thead><tr><th>Source</th><th>What it adds</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>CRIF bureau report</td><td>Existing credit, arrears and repayment history</td><td class="note" style="text-align:left">With consent</td></tr>
+            <tr><td>TRN validation</td><td>Identity match against the tax register</td><td class="note" style="text-align:left">Per check</td></tr>
+            <tr><td>Bank statements</td><td>Income stability, balances and spending patterns</td><td class="note" style="text-align:left">3–6 months</td></tr>
+            <tr><td>Wallet and remittance history</td><td>Income for thin-file and informal earners</td><td class="note" style="text-align:left">Opt-in</td></tr>
+            <tr><td>Document upload</td><td>Payslips, invoices and job quotes for manual review</td><td class="note" style="text-align:left">Any file</td></tr>
+            <tr><td>jredit repayment history</td><td>How the customer has paid you before</td><td class="note" style="text-align:left">Automatic</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Decide in numbers</span>
+        <h2 class="h-sec">Built on the local data reality</h2>
+      </div>
+      <div class="stats-band reveal" style="border-top:0;padding-top:0">
+        <div class="stat"><strong>52.6%</strong><span>Bureau coverage, so alternative data is not optional.</span></div>
+        <div class="stat"><strong>1.8s</strong><span>Typical decision time on a complete file.</span></div>
+        <div class="stat"><strong>24 mo</strong><span>Repayment history visible in a standard bureau report.</span></div>
+        <div class="stat"><strong>J$46bn</strong><span>Microcredit book already being assessed and collected.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="h-sec">Make better credit decisions</h2>
+          <p>See Decide score real applications in a live demo, or compare plans to find the right volume.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="mailto:hello@jredit.co?subject=jredit%20decide%20demo">Request a demo</a>
+          <a class="btn btn-outline-light" href="pricing.html">View pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Questions about Decide</span>
+        <h2 class="h-sec">The practical details</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Which data sources does Decide support?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>CRIF bureau reports, TRN validation, bank statements, open banking and wallet data, uploaded documents and repayment history inside jredit.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can I use Decide without Originate?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. Decide works on its own through the dashboard or API, and connects to the loan system you already use.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>How is Decide priced?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>You buy credits and spend them on each analysis or check. The <a href="pricing.html">pricing page</a> lists the credits for each one.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Is applicant data kept secure?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Data is encrypted in transit and at rest, TRNs are hashed at rest, and access is logged. The platform is built around the Data Protection Act 2020, including consent records and retention rules.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-top">
+        <div class="foot-about">
+          <a class="logo" href="index.html" aria-label="jredit home">
+            <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+            <span>jredit</span>
+          </a>
+          <p>Lending infrastructure for Jamaica. Originate, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
+          <div class="badges">
+            <span class="badge">Built in Kingston</span>
+            <span class="badge">JMD native</span>
+            <span class="badge">DPA 2020</span>
+            <span class="badge">BoJ reporting</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="col"><h4>Products</h4><ul><li><a href="originate.html">Originate</a></li><li><a href="decide.html">Decide</a></li><li><a href="instalments.html">Instalments</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div class="col"><h4>Company</h4><ul><li><a href="story.html">Our story</a></li><li><a href="../merchants.html">For merchants</a></li><li><a href="mailto:hello@jredit.co">Contact</a></li></ul></div>
+          <div class="col"><h4>Developers</h4><ul><li><a href="../docs.html">Documentation</a></li><li><a href="../docs.html#checkout">Checkout API</a></li><li><a href="../docs.html#webhooks">Webhooks</a></li></ul></div>
+        </div>
+      </div>
+      <div class="credits">
+        <span>© <span data-year>2026</span> jredit. All rights reserved.</span>
+        <span class="social"><a href="../index.html">Version 1</a><a href="mailto:hello@jredit.co">hello@jredit.co</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

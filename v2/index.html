@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jredit — Lending infrastructure for Jamaica</title>
+<meta name="description" content="Originate, decide and collect credit from one platform. Built for Jamaica: JMD, TRN, CRIF bureau data, EAIR disclosure and Bank of Jamaica reporting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="jredit home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>jredit</span>
+      <span class="logo-tag">v2</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <div class="nav-right" id="nav-panel">
+      <ul class="nav-links">
+        <li class="dd">
+          <button aria-expanded="false">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="originate.html"><strong>Originate</strong><span>Applications, KYC and disbursement</span></a>
+            <a href="decide.html"><strong>Decide</strong><span>Bureau data, rules and scorecards</span></a>
+            <a href="instalments.html"><strong>Instalments</strong><span>Pay-later at the counter</span></a>
+            <a href="pricing.html"><strong>Pricing</strong><span>Plans and credit packs</span></a>
+          </div>
+        </li>
+        <li><a href="story.html">Our story</a></li>
+        <li class="dd">
+          <button aria-expanded="false">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="dd-menu">
+            <a href="../docs.html"><strong>Documentation</strong><span>APIs, SDKs and integration guides</span></a>
+            <a href="../docs.html#checkout"><strong>Checkout API</strong><span>Sessions, vouchers and settlements</span></a>
+            <a href="../merchants.html"><strong>Merchant guide</strong><span>How the counter flow works</span></a>
+          </div>
+        </li>
+        <li><a href="#faq">FAQs</a></li>
+      </ul>
+      <a class="btn btn-sm" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section>
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> Lending infrastructure for Jamaica</span>
+        <h1 class="h-hero">Everything you need to lend. <em>One platform, end to end.</em></h1>
+        <p class="lead">Take applications, decide in seconds, pay out and collect repayments — with JMD, CRIF bureau data and Bank of Jamaica reporting built in.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+          <a class="btn btn-ghost" href="originate.html">Explore the platform</a>
+        </div>
+        <p class="hero-note">Built in Kingston. Runs on your brand, your rules and your funding.</p>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-bg" aria-hidden="true"></div>
+        <div class="dash" role="img" aria-label="Sample application: J$280,000 approved, merchant paid J$270,200">
+          <div class="dash-head">
+            <span class="dash-title">Application JR-2481</span>
+            <span class="pill ok">Approved</span>
+          </div>
+          <p class="dash-big">J$280,000</p>
+          <p class="dash-sub">Financed · roof repair · 9 months</p>
+          <div class="dash-rows">
+            <div class="dash-row"><span>Customer deposit</span><strong>J$70,000</strong></div>
+            <div class="dash-row"><span>Monthly repayment</span><strong>J$34,000</strong></div>
+            <div class="dash-row"><span>EAIR shown to customer</span><strong>24.0%</strong></div>
+            <div class="dash-row"><span>Decision time</span><strong>1.8s</strong></div>
+            <div class="dash-row"><span>Merchant payout</span><strong>J$270,200</strong></div>
+          </div>
+        </div>
+        <div class="float float-a"><span class="pill ok">Settled</span><strong>46 hours</strong><span>Bank reference · JRD-8841</span></div>
+        <div class="float float-b"><span class="pill">Bureau</span><strong>CRIF + TRN</strong><span>Consent recorded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="wrap">
+      <p>Built for the institutions that already lend — and the merchants they fund</p>
+      <div class="trust-row">
+        <span>Banks</span><b>·</b>
+        <span>Credit unions</span><b>·</b>
+        <span>Microcredit institutions</span><b>·</b>
+        <span>Building societies</span><b>·</b>
+        <span>Merchants</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="kicker">The platform</span>
+        <h2 class="h-sec">One platform for every stage of the loan</h2>
+        <p class="lead-18">Pick the products you need today and add more as you grow. Each one works on its own — and better together.</p>
+      </div>
+
+      <div class="products">
+        <article class="product reveal">
+          <span class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+          </span>
+          <h3>Originate</h3>
+          <p>From application to disbursement. A branded application, KYC, offer signing and payout to the customer's bank or wallet.</p>
+          <a class="link" href="originate.html">Explore Originate
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="product reveal">
+          <span class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </span>
+          <h3>Decide</h3>
+          <p>Credit decisions in seconds. Bureau data, bank statements and your own rules, scored with reasons your team can explain.</p>
+          <a class="link" href="decide.html">Explore Decide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="product reveal">
+          <span class="product-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M3 15h18"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v.01M7 15v.01"/></svg>
+          </span>
+          <h3>Instalments</h3>
+          <p>Pay-later at the counter or checkout. The customer splits the cost, the merchant is paid in 48 hours, and your funding partner buys the contract.</p>
+          <a class="link" href="instalments.html">Explore Instalments
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE -->
+  <section class="alt band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">The lifecycle</span>
+        <h2 class="h-sec">From first sign-up to final repayment</h2>
+        <p class="lead-18">Every step runs on the same platform, so your team and your borrowers never have to switch tools.</p>
+      </div>
+
+      <div class="steps4">
+        <article class="step-card reveal">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3>Onboard borrowers</h3>
+          <p>Verify TRN and ID, collect documents and record consent in minutes, at a branch or on a phone.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3>Decide with data</h3>
+          <p>Pull CRIF and bank data, apply your rules and return an approve, review or decline before the customer leaves.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3>Pay out and reconcile</h3>
+          <p>Disburse to a bank account or wallet, with every transfer matched to the loan it belongs to.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-n" aria-hidden="true">4</span>
+          <h3>Collect and report</h3>
+          <p>Direct debits, reminders and retries on one side; arrears, EAIR and Bank of Jamaica exports on the other.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE: DECIDE -->
+  <section>
+    <div class="wrap feature">
+      <div class="f-copy reveal">
+        <span class="tag">Decide</span>
+        <h2 class="h-sec">Underwriting that sees more than the bureau</h2>
+        <p>More than half of Jamaican adults have a thin credit file. Decide combines CRIF records with bank statements, wallet activity, remittances and repayment history, so a good borrower is not declined for being invisible.</p>
+        <ul class="f-list">
+          <li>Rules and scorecards you control, versioned and auditable</li>
+          <li>Reasons returned with every decision, safe to share with the customer</li>
+          <li>Same result from the dashboard and the API</li>
+        </ul>
+        <a class="link" href="decide.html">How Decide works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="visual reveal">
+        <div class="score">
+          <div class="score-top">
+            <span class="avatar">SB</span>
+            <div>
+              <strong>Shanice Brown</strong>
+              <span>Roof repair · St Catherine</span>
+            </div>
+            <span class="pill ok" style="margin-left:auto">Approved</span>
+          </div>
+          <div class="score-ring"><div><b>712</b><small>Low risk</small></div></div>
+          <div class="dash-rows" style="margin-top:.4rem">
+            <div class="dash-row"><span>Declared income</span><strong>J$142,000 / mo</strong></div>
+            <div class="dash-row"><span>Repayment load</span><strong>31%</strong></div>
+            <div class="dash-row"><span>Bureau record</span><strong>Clean</strong></div>
+          </div>
+          <ul class="reasons">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Six months of consistent savings</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No missed payments in 24 months</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE: INSTALMENTS -->
+  <section class="alt">
+    <div class="wrap feature flip">
+      <div class="f-copy reveal">
+        <span class="tag">Instalments</span>
+        <h2 class="h-sec">Pay-later that pays the merchant first</h2>
+        <p>Add instalments at the counter and the customer no longer has to find the full amount today. The merchant is settled in 48 hours, the funding partner buys the contract, and jredit collects every month.</p>
+        <ul class="f-list">
+          <li>Staged vouchers release money as the job is delivered</li>
+          <li>Merchant discount withheld at settlement, never charged on declines</li>
+          <li>Collections and reminders handled for the whole term</li>
+        </ul>
+        <a class="link" href="instalments.html">How Instalments works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="visual reveal">
+        <div class="ledger">
+          <div class="ledger-head">
+            <div><span>Example job</span><strong>Roof repair · St Catherine</strong></div>
+            <span class="pill ok">Settled</span>
+          </div>
+          <dl class="ledger-lines">
+            <div><dt>Quoted job</dt><dd>J$350,000</dd></div>
+            <div><dt>Customer deposit</dt><dd>J$70,000</dd></div>
+            <div><dt>Financed over 9 months</dt><dd>J$280,000</dd></div>
+            <div><dt>Merchant discount · 3.5%</dt><dd>J$9,800</dd></div>
+            <div class="total"><dt>Merchant receives</dt><dd>J$270,200</dd></div>
+          </dl>
+          <div class="ledger-foot"><span>Paid to the merchant's bank</span><strong>within 48 hours</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPERS -->
+  <section class="dark band">
+    <div class="wrap dev">
+      <div class="dev-copy reveal">
+        <span class="eyebrow"><i></i> For developers</span>
+        <h2 class="h-sec">Ship credit in an afternoon</h2>
+        <p>One REST API with idempotency, sandbox keys and signed webhooks. Create a checkout session, take the decision, release vouchers and listen for settlement — all in JMD.</p>
+        <div class="btns">
+          <a class="btn btn-light" href="../docs.html">Read the documentation</a>
+          <a class="btn btn-outline-light" href="../docs.html#checkout">Checkout API</a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="code">
+          <div class="code-head"><span>POST /v1/checkout_sessions</span><span>201 Created</span></div>
+          <pre class="code-body"><code><span class="c"># One counter sale, decided in the same response</span>
+{
+  <span class="k">"merchant_id"</span>: <span class="s">"mch_3Kp9dT"</span>,
+  <span class="k">"job"</span>: { <span class="k">"total"</span>: 350000, <span class="k">"deposit"</span>: 70000 },
+  <span class="k">"tenor_months"</span>: 9,
+  <span class="k">"customer"</span>: { <span class="k">"trn"</span>: <span class="s">"123456789"</span> }
+}
+
+<span class="c"># → approved · J$280,000 financed · EAIR 24.0%</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Why Jamaica, why now</span>
+        <h2 class="h-sec">A credit market that is growing up fast</h2>
+        <p class="lead-18">Demand for credit is not the problem. The infrastructure to assess and collect it has been.</p>
+      </div>
+      <div class="stats-band reveal" style="border-top:0;padding-top:0">
+        <div class="stat"><strong>J$46bn</strong><span>Owed on the microcredit book, mostly personal loans rather than trade credit.</span></div>
+        <div class="stat"><strong>52.6%</strong><span>Of adults have a credit bureau record. The rest are thin-file borrowers.</span></div>
+        <div class="stat"><strong>19%</strong><span>Of adults own a credit card, so there is very little revolving credit at the counter.</span></div>
+        <div class="stat"><strong>60–90d</strong><span>Typical supplier terms for hardware and building materials.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="h-sec">Ready to launch?</h2>
+          <p>Book a 30-minute call. We will walk through the platform, answer the compliance questions and help you plan the first product.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="mailto:hello@jredit.co?subject=jredit%20demo">Request a demo</a>
+          <a class="btn btn-outline-light" href="pricing.html">See pricing</a>
+          <p class="fine">Email us and we reply within one working day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Questions</span>
+        <h2 class="h-sec">Answers before you commit</h2>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>How long does it take to go live?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Most lenders launch within two to four weeks. It depends on how many products you configure, whether you need a custom brand, and which bureau and bank connections are already in place.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Do I need a lending licence?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes, if you are lending money. The licence depends on your entity and the product. jredit is infrastructure, not the lender of record, and we will tell you in writing what your setup needs before launch. For merchants financing their own goods, the Microcredit Act treats that differently — we set that up under the Third Schedule exemption.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can I use my own credit rules?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. You set eligibility, scoring weights, deposit rules and limits. Every ruleset is versioned, so you can explain exactly which rules produced a decision months later.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>How is pricing structured?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>A monthly platform fee plus a merchant discount on each funded sale. Bureau and verification checks are bought as credits. See the <a href="pricing.html">pricing page</a> for indicative amounts.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Where does the data come from?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>CRIF bureau records, TRN validation, bank statement analysis, and repayment history inside the platform. Alternative data such as wallet activity and remittances is used only with the customer's consent, under the Data Protection Act 2020.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Can it work with my existing systems?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><div><p>Yes. Use the dashboard on its own, or connect your core banking system, CRM or data warehouse through the API and webhooks. Exports for finance and Bank of Jamaica reporting are built in.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-top">
+        <div class="foot-about">
+          <a class="logo" href="index.html" aria-label="jredit home">
+            <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+            <span>jredit</span>
+          </a>
+          <p>Lending infrastructure for Jamaica. Originate, decide and collect credit on one platform — in JMD, with the local compliance detail built in.</p>
+          <div class="badges">
+            <span class="badge">Built in Kingston</span>
+            <span class="badge">JMD native</span>
+            <span class="badge">DPA 2020</span>
+            <span class="badge">BoJ reporting</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="col"><h4>Products</h4><ul><li><a href="originate.html">Originate</a></li><li><a href="decide.html">Decide</a></li><li><a href="instalments.html">Instalments</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+          <div class="col"><h4>Company</h4><ul><li><a href="story.html">Our story</a></li><li><a href="../merchants.html">For merchants</a></li><li><a href="mailto:hello@jredit.co">Contact</a></li></ul></div>
+          <div class="col"><h4>Developers</h4><ul><li><a href="../docs.html">Documentation</a></li><li><a href="../docs.html#checkout">Checkout API</a></li><li><a href="../docs.html#webhooks">Webhooks</a></li></ul></div>
+        </div>
+      </div>
+      <div class="credits">
+        <span>© <span data-year>2026</span> jredit. All rights reserved.</span>
+        <span class="social"><a href="../index.html">Version 1</a><a href="mailto:hello@jredit.co">hello@jredit.co</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

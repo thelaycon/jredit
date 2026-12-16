@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developer documentation — jredit</title>
+<meta name="description" content="Add jredit payment plans to your shop app or till: start a sale, check the customer, release payment stages and receive webhooks. API reference in Jamaican dollars.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E6B4F'/%3E%3Cpath d='M9 21V15M16 21V10M23 21V17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Sans:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html" aria-label="jredit home">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>jredit</span>
+      <span class="logo-tag">docs</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <div class="nav-right" id="nav-panel">
+      <ul class="nav-links">
+        <li><a href="index.html#how">How it works</a></li>
+        <li><a href="index.html#pricing">What it costs</a></li>
+        <li><a href="index.html#faq">Questions</a></li>
+        <li><a href="docs.html" aria-current="page">For developers</a></li>
+      </ul>
+      <a class="btn btn-sm" href="index.html#book">Book a call</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="docs-top">
+    <div class="wrap">
+      <div class="docs-title">
+        <span class="eyebrow"><i></i> API v1 · Jamaican dollars</span>
+        <h1>Developer documentation</h1>
+        <p>For the people building the software. Add payment plans to your shop app or till: one call starts a sale, checks the customer and sets up the monthly payments.</p>
+      </div>
+      <div class="docs-search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="docs-search" type="search" placeholder="Search the docs" aria-label="Search documentation" autocomplete="off" spellcheck="false">
+        <kbd>⌘K</kbd>
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap docs-shell">
+    <details class="docs-mobile">
+      <summary>Documentation menu
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <nav class="docs-side" aria-label="Documentation">
+        <h5>Get started</h5>
+        <a href="#quickstart" class="active">Quickstart</a>
+        <a href="#authentication">Authentication</a>
+        <a href="#environments">Environments</a>
+        <a href="#local">Local specifics</a>
+        <a href="#objects">Core objects</a>
+        <h5>Merchant checkout</h5>
+        <a href="#checkout">Checkout sessions</a>
+        <a href="#vouchers">Vouchers</a>
+        <a href="#settlements">Settlements</a>
+        <h5>Lender APIs</h5>
+        <a href="#borrowers">Borrowers</a>
+        <a href="#applications">Applications</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#loans">Loans</a>
+        <a href="#repayments">Repayments</a>
+        <h5>Events</h5>
+        <a href="#webhooks">Webhooks</a>
+        <h5>Reference</h5>
+        <a href="#errors">Errors</a>
+        <a href="#rate-limits">Rate limits</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </details>
+
+    <nav class="docs-side" aria-label="Documentation">
+      <h5>Get started</h5>
+      <a href="#quickstart" class="active">Quickstart</a>
+      <a href="#authentication">Authentication</a>
+      <a href="#environments">Environments</a>
+      <a href="#local">Local specifics</a>
+      <a href="#objects">Core objects</a>
+      <h5>Merchant checkout</h5>
+      <a href="#checkout">Checkout sessions</a>
+      <a href="#vouchers">Vouchers</a>
+      <a href="#settlements">Settlements</a>
+      <h5>Lender APIs</h5>
+      <a href="#borrowers">Borrowers</a>
+      <a href="#applications">Applications</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#loans">Loans</a>
+      <a href="#repayments">Repayments</a>
+      <h5>Events</h5>
+      <a href="#webhooks">Webhooks</a>
+      <h5>Reference</h5>
+      <a href="#errors">Errors</a>
+      <a href="#rate-limits">Rate limits</a>
+      <a href="#changelog">Changelog</a>
+    </nav>
+
+    <article class="docs-main prose">
+      <div class="callout">
+        <strong>In plain English</strong>
+        <p>You type a job into the app, we check the customer, the shop gets paid within two working days, and we collect the monthly payments. If you run a shop rather than a development team, <a href="merchants.html">the shop page</a> explains it without any code.</p>
+      </div>
+
+      <h2 id="quickstart">Quickstart</h2>
+      <p>Every merchant sale follows the same path: open a <strong>checkout session</strong> at the counter, take the <strong>decision</strong>, have the customer sign, then release <strong>vouchers</strong> as the job is delivered. The merchant <strong>settlement</strong> is created automatically.</p>
+      <p>All amounts are integers in Jamaican dollars — <code>350000</code>, not cents.</p>
+
+      <div class="callout">
+        <strong>Test mode</strong>
+        <p>Keys beginning with <code>sk_test_</code> run against the sandbox. Sandbox decisions use fixture bureau data, vouchers release instantly, and no money moves.</p>
+      </div>
+
+      <div class="codewrap">
+        <div class="code-head"><span>cURL</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>curl -X POST https://api.jredit.co/v1/checkout_sessions \
+  -H "Authorization: Bearer sk_test_4f9a..." \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 9f1c2b7e-4a2d-4f0b-9a6d-1c7e5b3a2d10" \
+  -d '{
+    "merchant_id": "mch_3Kp9dT",
+    "job": {
+      "description": "Roof repair",
+      "total": 350000,
+      "deposit": 70000
+    },
+    "tenor_months": 9,
+    "customer": {
+      "first_name": "Shanice",
+      "last_name": "Brown",
+      "trn": "123456789",
+      "phone": "+18765550142"
+    }
+  }'</code></pre>
+      </div>
+
+      <div class="codewrap">
+        <div class="code-head"><span>201 Created</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "id": "chk_8Wq1mR",
+  "status": "approved",
+  "merchant_id": "mch_3Kp9dT",
+  "financed": 280000,
+  "currency": "JMD",
+  "tenor_months": 9,
+  "eair": 0.24,
+  "monthly_repayment": 34000,
+  "deposit_due": 70000,
+  "merchant_discount": 9800,
+  "merchant_settlement": 270200,
+  "decided_in_ms": 134,
+  "expires_at": "2026-12-16T09:31:00-05:00"
+}</code></pre>
+      </div>
+
+      <h3>Client SDK</h3>
+      <p>The Node SDK wraps authentication, retries and idempotency. This is the whole counter flow: decide, sign, release.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>Node.js</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>import { Jredit } from "@jredit/node";
+
+const jredit = new Jredit(process.env.JREDIT_SECRET_KEY);
+
+const session = await jredit.checkout.create({
+  merchant_id: "mch_3Kp9dT",
+  job: { description: "Roof repair", total: 350000, deposit: 70000 },
+  tenor_months: 9,
+  customer: {
+    first_name: "Shanice",
+    last_name: "Brown",
+    trn: "123456789",
+    phone: "+18765550142",
+  },
+});
+
+if (session.status === "approved") {
+  const signed = await jredit.checkout.sign(session.id, {
+    signed_by: "customer",
+    deposit_collected: true,
+  });
+
+  // Release materials first, then delivery, then completion.
+  await jredit.vouchers.release(signed.vouchers[0].id);
+}</code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>Building a lender instead?</strong>
+        <p>The same platform exposes borrowers, applications, decisions, loans and repayments underneath. Start at <a href="#borrowers">Borrowers</a>.</p>
+      </div>
+
+      <h2 id="authentication">Authentication</h2>
+      <p>Authenticate with a secret key in the <code>Authorization</code> header. Keys are scoped to an environment and cannot be used across live and test.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>HTTP</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>Authorization: Bearer sk_live_2b7d...
+Content-Type: application/json</code></pre>
+      </div>
+      <p>Never expose a secret key in a browser or mobile app. For client-side flows, mint a short-lived <code>client_token</code> from your server:</p>
+      <div class="codewrap">
+        <div class="code-head"><span>cURL</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>curl -X POST https://api.jredit.co/v1/client_tokens \
+  -H "Authorization: Bearer sk_live_2b7d..." \
+  -d '{
+    "application_id": "app_7Kd2mQ",
+    "expires_in": 900
+  }'</code></pre>
+      </div>
+
+      <h2 id="environments">Environments</h2>
+      <table class="params">
+        <thead><tr><th>Environment</th><th>Base URL</th><th>Key prefix</th></tr></thead>
+        <tbody>
+          <tr><td>Sandbox</td><td><code>https://api.sandbox.jredit.co/v1</code></td><td><code>sk_test_</code></td></tr>
+          <tr><td>Production</td><td><code>https://api.jredit.co/v1</code></td><td><code>sk_live_</code></td></tr>
+        </tbody>
+      </table>
+      <p>The sandbox mirrors production behaviour, including bureau timeouts and declined decisions, so your error handling gets exercised before launch.</p>
+
+      <h2 id="local">Local specifics</h2>
+      <p>Jamaica is the operating environment, not a locale setting. These behaviours are part of the platform defaults, so your integration does not have to reconstruct them.</p>
+      <table class="params">
+        <thead><tr><th>Area</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td>Currency</td><td>JMD by default. Amounts are integers in dollars; FX is not handled by the platform.</td></tr>
+          <tr><td>Time zone</td><td><code>America/Jamaica</code> (UTC−5, no daylight saving). Due dates are local calendar dates.</td></tr>
+          <tr><td>Identity</td><td>TRN validation, ID document capture and proof-of-address checks.</td></tr>
+          <tr><td>Bureau</td><td>CRIF Jamaica pulls at decision time, with monthly reporting back on active loans.</td></tr>
+          <tr><td>Disclosure</td><td>EAIR is calculated on every offer using the Microcredit Act formula, including fees.</td></tr>
+          <tr><td>Reporting</td><td>Portfolio, arrears and provisioning exports for Bank of Jamaica returns.</td></tr>
+          <tr><td>Merchant credit</td><td>Third Schedule item 12 flow, where the merchant is creditor of record and funds settle by voucher.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>Stay in JMD</strong>
+        <p>Microcredit licensees are generally expected to limit dealings to Jamaican dollars. If your product needs foreign-currency lending, talk to us before you build the flow.</p>
+      </div>
+
+      <h2 id="objects">Core objects</h2>
+      <ul>
+        <li><strong>Checkout session</strong> — one counter sale: job, customer, offer and decision.</li>
+        <li><strong>Voucher</strong> — a staged release of the financed amount to the merchant.</li>
+        <li><strong>Settlement</strong> — the merchant payout for a funded session, net of discount.</li>
+        <li><strong>Borrower</strong> — an individual or MSME, with KYC state and bureau record.</li>
+        <li><strong>Application</strong> — a request for credit, including documents and declared income.</li>
+        <li><strong>Decision</strong> — the outcome of a ruleset, with reasons and an audit trail.</li>
+        <li><strong>Loan</strong> — an approved facility with a schedule, EAIR and disbursement state.</li>
+        <li><strong>Repayment</strong> — a scheduled or received instalment, linked to a loan.</li>
+      </ul>
+
+      <h2 id="checkout">Checkout sessions</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/checkout_sessions</code><span>Open a sale and get a decision</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/checkout_sessions/{id}</code><span>Retrieve the offer, decision and vouchers</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/checkout_sessions/{id}/sign</code><span>Record signature and deposit</span></div>
+      <p>A checkout session is the counter primitive: one job, one customer, one offer. Create it when your staff enter the quote, and the decision comes back in the same response. Sessions expire after 15 minutes so a stale rate is never signed.</p>
+      <table class="params">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>merchant_id</td><td>string</td><td>Required; the branch or store the sale belongs to</td></tr>
+          <tr><td>job.total</td><td>integer</td><td>Quoted job or basket total, in JMD</td></tr>
+          <tr><td>job.deposit</td><td>integer</td><td>Collected at the counter; cannot exceed the total</td></tr>
+          <tr><td>tenor_months</td><td>integer</td><td>3–24 for merchant credit</td></tr>
+          <tr><td>customer.trn</td><td>string</td><td>Validated, hashed at rest, never returned in full</td></tr>
+          <tr><td>customer.phone</td><td>string</td><td>E.164; used for OTP, signing and reminders</td></tr>
+          <tr><td>ruleset</td><td>string</td><td>Optional; defaults to the merchant's published ruleset</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Decision outcomes</h3>
+      <table class="params">
+        <thead><tr><th>Status</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>approved</td><td>Show the offer and EAIR, collect the deposit, then sign</td></tr>
+          <tr><td>review</td><td>Collect the requested documents; the reviewer sees the same file</td></tr>
+          <tr><td>declined</td><td>Show the reasons that are safe to disclose; never expose bureau detail</td></tr>
+          <tr><td>expired</td><td>Create a new session; do not re-sign a stale offer</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>Disclosure</strong>
+        <p>The <code>eair</code> in the response is the rate you must show the customer, including fees. If your own UI formats it, compare against the sample statement before launch.</p>
+      </div>
+
+      <h2 id="vouchers">Vouchers</h2>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/checkout_sessions/{id}/vouchers</code><span>List the staged release schedule</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/vouchers/{id}/release</code><span>Release a stage to the merchant</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/vouchers/{id}/cancel</code><span>Hold or cancel an unreleased stage</span></div>
+      <p>Vouchers split the financed amount into stages — typically 50% at order, 35% at delivery and 15% at completion. Releasing a voucher pays the merchant for that stage; unreleased stages are never paid out, which is what makes staged credit useful for building and repair work.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>200 OK</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "data": [
+    { "id": "vch_1aB2cD", "stage": "materials", "amount": 135100, "status": "released", "released_at": "2026-12-16T09:22:04-05:00" },
+    { "id": "vch_3eF4gH", "stage": "delivery", "amount": 94570, "status": "pending", "release_on": "delivery_confirmed" },
+    { "id": "vch_5iJ6kL", "stage": "completion", "amount": 40530, "status": "pending", "release_on": "customer_signoff" }
+  ]
+}</code></pre>
+      </div>
+      <p>Release is idempotent. If you release the same voucher twice, the second call returns the original settlement rather than paying twice.</p>
+
+      <h2 id="settlements">Settlements</h2>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/settlements</code><span>List settlements by merchant and period</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/settlements/{id}</code><span>Retrieve a settlement and its vouchers</span></div>
+      <p>A settlement is the merchant's payout for a funded session. It is net of the merchant discount — 3.5% on the Counter plan, lower at volume — and reaches the merchant's verified bank account within 48 hours of signing.</p>
+      <table class="params">
+        <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>gross_amount</td><td>Financed principal for the session</td></tr>
+          <tr><td>merchant_discount</td><td>Fee withheld at settlement</td></tr>
+          <tr><td>net_amount</td><td>What reaches the merchant's bank account</td></tr>
+          <tr><td>status</td><td><code>scheduled</code>, <code>paid</code>, <code>returned</code></td></tr>
+          <tr><td>bank_reference</td><td>Reference to quote when reconciling the bank statement</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Reconciliation</strong>
+        <p>Every settlement links back to one checkout session and its vouchers. Export the period and the merchant's bank statement should tie out line by line.</p>
+      </div>
+
+      <h2 id="borrowers">Borrowers</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/borrowers</code><span>Create a borrower</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/borrowers/{id}</code><span>Retrieve a borrower</span></div>
+      <table class="params">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>first_name</td><td>string</td><td>Required</td></tr>
+          <tr><td>last_name</td><td>string</td><td>Required</td></tr>
+          <tr><td>trn</td><td>string</td><td>Jamaican tax registration number, validated and hashed at rest</td></tr>
+          <tr><td>phone</td><td>string</td><td>E.164 format, used for OTP and reminders</td></tr>
+          <tr><td>email</td><td>string</td><td>Optional; required for e-signature delivery</td></tr>
+          <tr><td>employment</td><td>object</td><td><code>type</code>, <code>employer</code>, <code>monthly_income</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="applications">Applications</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/applications</code><span>Submit an application</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/applications/{id}</code><span>Retrieve status and documents</span></div>
+      <p>Attach documents with a two-step upload: request a signed URL, upload directly to storage, then reference the returned <code>document_id</code>. Accepted types are <code>bank_statement</code>, <code>payslip</code>, <code>id_document</code> and <code>proof_of_address</code>.</p>
+
+      <h2 id="decisions">Decisions</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/decisions</code><span>Run a ruleset against an application</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/decisions/{id}</code><span>Retrieve outcome and reasons</span></div>
+      <p>A decision returns one of <code>approve</code>, <code>decline</code> or <code>review</code>. Every response includes the rules that fired, the bureau score used and the data sources consulted.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>200 OK</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "id": "dec_5Rb1Qz",
+  "application_id": "app_7Kd2mQ",
+  "outcome": "approve",
+  "approved_limit": 750000,
+  "score": 742,
+  "risk_band": "low",
+  "eair": 0.3481,
+  "reasons": [
+    { "code": "income_stability", "impact": "positive" },
+    { "code": "bureau_delinquency", "impact": "none" },
+    { "code": "affordability_ratio", "impact": "positive" }
+  ],
+  "sources": ["crif", "bank_statement", "internal_rules"],
+  "decided_in_ms": 1804
+}</code></pre>
+      </div>
+      <div class="callout warn">
+        <strong>Explainability</strong>
+        <p>Keep the full decision payload. Regulators and auditors may ask why an applicant was declined, and your ruleset version must be reproducible after changes.</p>
+      </div>
+
+      <h2 id="loans">Loans</h2>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/loans</code><span>Create a loan from an approval</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/loans/{id}/disburse</code><span>Send funds to the borrower</span></div>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/loans/{id}/schedule</code><span>Retrieve the amortisation schedule</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/loans/{id}/restructure</code><span>Change tenor or due dates</span></div>
+      <p>Disbursement targets a bank account or wallet. Pass <code>destination_id</code> from the borrower's verified accounts, or use <code>voucher</code> for merchant-embedded credit so funds settle with the merchant rather than the borrower.</p>
+      <table class="params">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>borrower_id</td><td>string</td><td>Required</td></tr>
+          <tr><td>amount</td><td>integer</td><td>Principal in JMD</td></tr>
+          <tr><td>tenor_months</td><td>integer</td><td>3–36</td></tr>
+          <tr><td>product</td><td>string</td><td>Product code configured in your dashboard</td></tr>
+          <tr><td>destination_id</td><td>string</td><td>Bank account or wallet; required to disburse</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="repayments">Repayments</h2>
+      <div class="endpoint"><span class="method get">GET</span><code>/v1/loans/{id}/repayments</code><span>List scheduled and received instalments</span></div>
+      <div class="endpoint"><span class="method post">POST</span><code>/v1/repayments</code><span>Record a manual payment</span></div>
+      <p>Auto-debit is configured per product. Failed debits create a <code>repayment.failed</code> event and are retried according to your retry policy — the default is three attempts over seven days.</p>
+
+      <h2 id="webhooks">Webhooks</h2>
+      <p>Subscribe to events in the dashboard. Each delivery is signed with an <code>X-Jredit-Signature</code> header containing an HMAC-SHA256 of the raw body and timestamp.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>Event</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "id": "evt_9Mx2Lp",
+  "type": "loan.disbursed",
+  "created_at": "2026-12-16T10:41:02Z",
+  "data": {
+    "loan_id": "loan_2Nc9xP",
+    "amount": 500000,
+    "currency": "JMD",
+    "destination": "bank_account"
+  }
+}</code></pre>
+      </div>
+      <table class="params">
+        <thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+        <tbody>
+          <tr><td>checkout.decided</td><td>A counter session returns approve, review or decline</td></tr>
+          <tr><td>checkout.signed</td><td>The customer signs and the deposit is recorded</td></tr>
+          <tr><td>voucher.released</td><td>A delivery stage is paid to the merchant</td></tr>
+          <tr><td>settlement.paid</td><td>The merchant payout reaches the bank account</td></tr>
+          <tr><td>application.submitted</td><td>A borrower completes an application</td></tr>
+          <tr><td>decision.completed</td><td>A ruleset returns approve, decline or review</td></tr>
+          <tr><td>loan.disbursed</td><td>Funds settle to a bank account, wallet or merchant</td></tr>
+          <tr><td>repayment.received</td><td>An instalment is collected</td></tr>
+          <tr><td>repayment.failed</td><td>A debit attempt fails</td></tr>
+          <tr><td>loan.in_arrears</td><td>A loan passes its grace period</td></tr>
+        </tbody>
+      </table>
+      <p>Respond with <code>2xx</code> within 10 seconds. Non-2xx responses are retried with exponential backoff for 24 hours.</p>
+
+      <h2 id="errors">Errors</h2>
+      <p>Errors use standard HTTP status codes with a machine-readable <code>code</code> and a human-readable <code>message</code>.</p>
+      <div class="codewrap">
+        <div class="code-head"><span>422 Unprocessable entity</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code>{
+  "error": {
+    "code": "invalid_tenor",
+    "message": "tenor_months must be between 3 and 36",
+    "param": "tenor_months",
+    "request_id": "req_4Hd8sK"
+  }
+}</code></pre>
+      </div>
+      <table class="params">
+        <thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td>invalid_request</td><td>Malformed body or missing field</td></tr>
+          <tr><td>401</td><td>invalid_api_key</td><td>Key missing, revoked or wrong environment</td></tr>
+          <tr><td>403</td><td>permission_denied</td><td>Key lacks the required scope</td></tr>
+          <tr><td>404</td><td>not_found</td><td>Object does not exist in this environment</td></tr>
+          <tr><td>409</td><td>idempotency_conflict</td><td>Same key reused with a different body</td></tr>
+          <tr><td>422</td><td>validation_failed</td><td>Semantically invalid value</td></tr>
+          <tr><td>429</td><td>rate_limited</td><td>Too many requests; see <code>Retry-After</code></td></tr>
+          <tr><td>503</td><td>bureau_unavailable</td><td>Upstream bureau timeout; safe to retry</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="rate-limits">Rate limits</h2>
+      <p>Production allows 120 requests per second per key, burst 240. Decisions are additionally limited by your plan. Every response includes <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code>.</p>
+
+      <h2 id="changelog">Changelog</h2>
+      <ul>
+        <li><strong>2026-12-16</strong> — Merchant checkout is generally available: checkout sessions, staged vouchers and 48-hour settlements.</li>
+        <li><strong>2026-12-01</strong> — Added <code>voucher</code> disbursement for merchant credit and the <code>loan.in_arrears</code> event.</li>
+        <li><strong>2026-10-15</strong> — Decision payloads now include <code>eair</code> and ruleset version.</li>
+        <li><strong>2026-08-02</strong> — v1 general availability: borrowers, applications, decisions, loans, repayments, webhooks.</li>
+      </ul>
+
+      <div class="docs-pager">
+        <a href="index.html"><span>Back to</span><strong>Product overview</strong></a>
+        <a class="next" href="#quickstart"><span>Next</span><strong>Quickstart</strong></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-about">
+        <a class="logo" href="index.html" aria-label="jredit home">
+          <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><path d="M10.5 24V17M18 24V11.5M25.5 24V19.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <span>jredit</span>
+        </a>
+        <p>Payment over time for shops in Jamaica. We check the customer, pay the shop, and collect the monthly payments.</p>
+        <div class="badges">
+          <span class="badge">Built in Kingston</span>
+          <span class="badge">Jamaican dollars</span>
+          <span class="badge">Real people on the phone</span>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="col"><h4>For shops</h4><ul><li><a href="index.html#how">How it works</a></li><li><a href="merchants.html#example">A real job</a></li><li><a href="index.html#pricing">What it costs</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+        <div class="col"><h4>Company</h4><ul><li><a href="index.html#lenders">For lenders</a></li><li><a href="merchants.html">For shops</a></li><li><a href="mailto:hello@jredit.co">Contact</a></li></ul></div>
+        <div class="col"><h4>For developers</h4><ul><li><a href="docs.html">Documentation</a></li><li><a href="docs.html#checkout">Checkout API</a></li><li><a href="docs.html#webhooks">Webhooks</a></li></ul></div>
+      </div>
+    </div>
+    <div class="credits">
+      <span>© 2026 jredit. All rights reserved.</span>
+      <span class="credits-note">Made in Kingston for the Caribbean.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

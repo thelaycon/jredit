@@ -1,0 +1,6 @@
+# internal research, not published with the site
+research/
+
+# local noise
+.DS_Store
+*.log
